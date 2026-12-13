@@ -100,16 +100,16 @@
 
 @layer components {
   .panel {
-    border: 1px solid color-mix(in oklab, white 8%, transparent);
-    background-color: color-mix(in oklab, var(--color-ink-900) 92%, transparent);
-    border-radius: 0.9rem;
+    border: 1px solid color-mix(in oklab, white 10%, transparent);
+    background-color: var(--color-ink-900);
+    border-radius: 4px;
   }
 
   .grid-lines {
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 48px 48px;
+      linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 64px 64px;
   }
 
   .checker {
@@ -126,15 +126,9 @@
       -9px 0;
   }
 
-  .glitch-text {
-    text-shadow:
-      2px 0 0 var(--color-neon-500),
-      -2px 0 0 var(--color-acid-400);
-  }
-
   .range {
     width: 100%;
-    height: 4px;
+    height: 3px;
     appearance: none;
     border-radius: 999px;
     background-color: var(--color-ink-600);
@@ -143,31 +137,29 @@
 
   .range::-webkit-slider-thumb {
     appearance: none;
-    width: 14px;
-    height: 14px;
-    border-radius: 999px;
+    width: 13px;
+    height: 13px;
+    border-radius: 2px;
     background-color: var(--color-acid-400);
     border: 2px solid var(--color-ink-950);
-    box-shadow: 0 0 0 1px var(--color-acid-400);
     transition: transform 150ms ease;
   }
 
   .range::-webkit-slider-thumb:hover {
-    transform: scale(1.15);
+    transform: scale(1.18);
   }
 
   .range::-moz-range-thumb {
-    width: 14px;
-    height: 14px;
-    border-radius: 999px;
+    width: 13px;
+    height: 13px;
+    border-radius: 2px;
     background-color: var(--color-acid-400);
     border: 2px solid var(--color-ink-950);
-    box-shadow: 0 0 0 1px var(--color-acid-400);
   }
 
   .range:focus-visible {
     outline: 2px solid var(--color-acid-400);
-    outline-offset: 4px;
+    outline-offset: 5px;
   }
 }
 
@@ -188,25 +180,6 @@
   }
 }
 
-@keyframes scan-sweep {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(100%);
-  }
-}
-
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
 @keyframes pulse-acid {
   0%,
   100% {
@@ -221,30 +194,8 @@
   animation: glitch-slice 7s infinite steps(1, end);
 }
 
-.animate-scan-sweep {
-  animation: scan-sweep 6s linear infinite;
-}
-
-.animate-float-slow {
-  animation: float-slow 7s ease-in-out infinite;
-}
-
 .animate-pulse-acid {
   animation: pulse-acid 3s ease-in-out infinite;
-}
-
-.noise-overlay {
-  position: relative;
-}
-
-.noise-overlay::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: screen;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -261,8 +212,6 @@
   }
 
   .animate-glitch-slice,
-  .animate-scan-sweep,
-  .animate-float-slow,
   .animate-pulse-acid {
     animation: none !important;
   }
