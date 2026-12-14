@@ -1,10 +1,10 @@
-import { ArrowDown, ArrowUp, Eye, EyeOff, GripVertical, RotateCcw, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, Eye, EyeOff, RotateCcw, Trash2 } from 'lucide-react'
 import { EFFECT_MAP } from '@/engine/effects'
 import { useStudioStore } from '@/store/studioStore'
 import { cn } from '@/lib/utils'
 
 const iconButton =
-  'grid h-6 w-6 cursor-pointer place-items-center rounded text-bone-500 transition-colors hover:bg-white/5 hover:text-bone-100 disabled:pointer-events-none disabled:opacity-30'
+  'grid h-7 w-7 cursor-pointer place-items-center rounded-[3px] text-bone-500 transition-colors hover:bg-white/5 hover:text-bone-100 disabled:pointer-events-none disabled:opacity-30'
 
 export function EffectStack() {
   const effects = useStudioStore((state) => state.effects)
@@ -16,13 +16,13 @@ export function EffectStack() {
   const resetStack = useStudioStore((state) => state.resetStack)
 
   return (
-    <div className="flex max-h-[46%] min-h-[140px] shrink-0 flex-col border-b border-white/5">
+    <div className="flex max-h-[46%] min-h-[140px] shrink-0 flex-col border-b border-white/10">
       <div className="flex items-center justify-between gap-2 px-3 pb-2 pt-3">
-        <h2 className="font-mono text-[10px] uppercase tracking-[0.2em] text-bone-500">
+        <h2 className="text-[11px] font-semibold uppercase tracking-[0.1em] text-bone-400">
           Effect stack
         </h2>
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[10px] text-bone-500">
+          <span className="font-mono text-[10px] tabular-nums text-bone-500">
             {effects.filter((effect) => effect.enabled).length}/{effects.length} on
           </span>
           {effects.length > 0 ? (
@@ -46,10 +46,10 @@ export function EffectStack() {
             <div
               key={effect.id}
               className={cn(
-                'flex items-center gap-1 rounded-lg border pr-1 transition-colors',
+                'flex items-center gap-1 rounded-[3px] border pr-1 transition-colors',
                 selected
                   ? 'border-acid-400/40 bg-acid-400/5'
-                  : 'border-white/5 bg-ink-950/60 hover:border-white/10',
+                  : 'border-white/10 bg-ink-950/60 hover:border-white/10',
                 !effect.enabled && 'opacity-60',
               )}
             >
@@ -59,8 +59,7 @@ export function EffectStack() {
                 className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 py-2 pl-2 text-left"
                 aria-label={`Select ${definition.name}`}
               >
-                <GripVertical className="h-3.5 w-3.5 shrink-0 text-bone-600" aria-hidden="true" />
-                <span className="font-mono text-[9px] tabular-nums text-bone-600">
+                <span className="font-mono text-[10px] tabular-nums text-bone-500">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span
@@ -121,8 +120,8 @@ export function EffectStack() {
         })}
 
         {effects.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-white/10 px-3 py-6 text-center">
-            <p className="text-xs text-bone-400">Belum ada efek di stack.</p>
+          <div className="border-t border-white/10 px-1 py-5">
+            <p className="text-xs text-bone-300">Belum ada efek di stack.</p>
             <p className="mt-1 text-[11px] text-bone-500">Pilih satu dari library untuk mulai.</p>
           </div>
         ) : null}
