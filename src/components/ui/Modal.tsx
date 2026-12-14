@@ -34,10 +34,10 @@ export function Modal({
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const timer = window.setTimeout(() => {
-      const focusable = panelRef.current?.querySelector<HTMLElement>(
-        'input, textarea, select, button, [href]',
-      )
-      focusable?.focus()
+      const panel = panelRef.current
+      const field = panel?.querySelector<HTMLElement>('input, textarea, select')
+      const fallback = panel?.querySelector<HTMLElement>('button, [href]')
+      ;(field ?? fallback)?.focus()
     }, 30)
     return () => {
       document.removeEventListener('keydown', onKeyDown)
@@ -55,11 +55,7 @@ export function Modal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <div
-            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
-            onClick={onClose}
-            aria-hidden="true"
-          />
+          <div className="absolute inset-0 bg-black/80" onClick={onClose} aria-hidden="true" />
           <motion.div
             ref={panelRef}
             role="dialog"
@@ -70,7 +66,7 @@ export function Modal({
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             className={cn(
-              'relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-ink-900 p-6 shadow-2xl shadow-black/60',
+              'relative z-10 w-full max-w-md rounded-[4px] border border-white/15 bg-ink-900 p-6 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.95)]',
               className,
             )}
           >
@@ -85,7 +81,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="cursor-pointer rounded-lg p-1.5 text-bone-400 transition-colors hover:bg-white/5 hover:text-bone-100"
+                className="cursor-pointer rounded-[3px] p-1.5 text-bone-400 transition-colors hover:bg-white/5 hover:text-bone-100"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
