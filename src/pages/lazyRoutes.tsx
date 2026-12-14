@@ -23,9 +23,7 @@ export function Page({ children }: { children: ReactNode }) {
     <Suspense
       fallback={
         <div className="grid min-h-[60vh] place-items-center" role="status" aria-live="polite">
-          <p className="animate-pulse font-mono text-[10px] uppercase tracking-[0.24em] text-bone-500">
-            Loading signal…
-          </p>
+          <p className="text-sm text-bone-500">Memuat…</p>
         </div>
       }
     >
