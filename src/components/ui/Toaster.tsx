@@ -33,7 +33,7 @@ export function Toaster() {
               exit={{ opacity: 0, x: 20, scale: 0.98 }}
               transition={{ duration: 0.18 }}
               className={cn(
-                'pointer-events-auto flex items-start gap-3 rounded-xl border bg-ink-900/95 px-4 py-3 shadow-xl shadow-black/40 backdrop-blur',
+                'pointer-events-auto flex items-start gap-3 rounded-[4px] border bg-ink-900 px-4 py-3 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.9)]',
                 tones[toast.tone],
               )}
               role="status"
