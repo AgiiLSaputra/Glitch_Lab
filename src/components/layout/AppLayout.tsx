@@ -13,6 +13,9 @@ function ScrollToTop() {
 }
 
 export function AppLayout() {
+  const { pathname } = useLocation()
+  const showFooter = pathname !== '/studio'
+
   return (
     <div className="flex min-h-dvh flex-col">
       <ScrollToTop />
@@ -20,7 +23,7 @@ export function AppLayout() {
       <main className="flex-1">
         <Outlet />
       </main>
-      <Footer />
+      {showFooter ? <Footer /> : null}
       <Toaster />
     </div>
   )
