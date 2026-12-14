@@ -68,10 +68,7 @@ export function SaveProjectModal({ open, onClose }: SaveProjectModalProps) {
         </>
       }
     >
-      <label
-        htmlFor="project-name"
-        className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-bone-400"
-      >
+      <label htmlFor="project-name" className="mb-1.5 block text-[12px] font-medium text-bone-300">
         Project name
       </label>
       <input
@@ -84,7 +81,7 @@ export function SaveProjectModal({ open, onClose }: SaveProjectModalProps) {
           if (event.key === 'Enter') void handleSave()
         }}
         placeholder="Untitled experiment"
-        className="w-full rounded-lg border border-white/10 bg-ink-950 px-3 py-2.5 text-sm text-bone-50 placeholder:text-bone-500 outline-none transition-colors focus:border-acid-400/60"
+        className="w-full rounded-[3px] border border-white/10 bg-ink-950 px-3 py-2.5 text-sm text-bone-50 placeholder:text-bone-500 outline-none transition-colors focus:border-acid-400/60"
       />
       <p className="mt-3 text-[11px] leading-relaxed text-bone-500">
         Gambar sumber dikompres untuk penyimpanan lokal. Export PNG untuk salinan resolusi penuh
