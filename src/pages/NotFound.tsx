@@ -3,16 +3,9 @@ import { LinkButton } from '@/components/ui/LinkButton'
 
 export function NotFound() {
   return (
-    <div className="relative flex min-h-[70vh] items-center justify-center overflow-hidden px-4 py-20">
-      <div
-        className="grid-lines pointer-events-none absolute inset-0 opacity-50"
-        aria-hidden="true"
-      />
-      <div className="relative max-w-lg text-center">
-        <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-bone-500">
-          Signal lost
-        </p>
-        <h1 className="animate-glitch-slice mt-4 font-mono text-7xl font-bold tracking-tighter text-acid-400 sm:text-9xl">
+    <div className="flex min-h-[70vh] items-center justify-center px-4 py-20">
+      <div className="max-w-lg text-center">
+        <h1 className="animate-glitch-slice font-mono text-7xl font-bold tracking-tighter text-acid-400 sm:text-9xl">
           404
         </h1>
         <p className="mt-4 text-lg font-semibold text-bone-50">Halaman ini glitch keluar frame.</p>
