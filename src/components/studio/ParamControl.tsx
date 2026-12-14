@@ -17,17 +17,14 @@ export function ParamControl({ definition, value, onChange }: ParamControlProps)
   if (definition.control === 'select') {
     return (
       <div>
-        <label
-          htmlFor={id}
-          className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-bone-400"
-        >
+        <label htmlFor={id} className="mb-1.5 block text-[12px] font-medium text-bone-300">
           {definition.label}
         </label>
         <select
           id={id}
           value={typeof value === 'string' ? value : String(definition.defaultValue)}
           onChange={(event) => onChange(event.target.value)}
-          className="w-full cursor-pointer rounded-lg border border-white/10 bg-ink-950 px-2.5 py-2 text-sm text-bone-100 outline-none transition-colors focus:border-acid-400/60"
+          className="w-full cursor-pointer rounded-[3px] border border-white/10 bg-ink-950 px-2.5 py-2 text-sm text-bone-100 outline-none transition-colors focus:border-acid-400/60"
         >
           {definition.options?.map((option) => (
             <option key={option.value} value={option.value}>
@@ -49,13 +46,10 @@ export function ParamControl({ definition, value, onChange }: ParamControlProps)
   return (
     <div>
       <div className="mb-1.5 flex items-baseline justify-between gap-2">
-        <label
-          htmlFor={id}
-          className="font-mono text-[10px] uppercase tracking-[0.16em] text-bone-400"
-        >
+        <label htmlFor={id} className="text-[12px] font-medium text-bone-300">
           {definition.label}
         </label>
-        <span className="font-mono text-[11px] tabular-nums text-bone-200">
+        <span className="font-mono text-[11px] tabular-nums text-bone-100">
           {formatValue(numeric)}
           {unit}
         </span>
@@ -85,10 +79,12 @@ export function ParamControl({ definition, value, onChange }: ParamControlProps)
             const next = Number(event.target.value)
             if (Number.isFinite(next)) onChange(next)
           }}
-          className="w-16 rounded-md border border-white/10 bg-ink-950 px-2 py-1.5 text-right font-mono text-[11px] tabular-nums text-bone-100 outline-none transition-colors focus:border-acid-400/60"
+          className="w-16 rounded-[3px] border border-white/10 bg-ink-950 px-2 py-1.5 text-right font-mono text-[11px] tabular-nums text-bone-100 outline-none transition-colors focus:border-acid-400/60"
         />
       </div>
-      {definition.hint ? <p className="mt-1 text-[11px] text-bone-500">{definition.hint}</p> : null}
+      {definition.hint ? (
+        <p className="mt-1 text-[11px] leading-relaxed text-bone-500">{definition.hint}</p>
+      ) : null}
     </div>
   )
 }
