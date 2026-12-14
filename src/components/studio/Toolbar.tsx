@@ -102,7 +102,7 @@ export function Toolbar({ onOpenEffects, onOpenProperties }: ToolbarProps) {
   }
 
   return (
-    <div className="border-b border-white/5 bg-ink-900/70">
+    <div className="border-b border-white/10 bg-ink-900">
       <div className="flex flex-wrap items-center gap-1.5 px-2.5 py-2">
         <input
           ref={inputRef}
@@ -131,7 +131,7 @@ export function Toolbar({ onOpenEffects, onOpenProperties }: ToolbarProps) {
           onChange={(event) => setProjectName(event.target.value)}
           maxLength={80}
           aria-label="Project name"
-          className="hidden w-40 rounded-md border border-transparent bg-transparent px-2 py-1.5 text-sm font-medium text-bone-100 outline-none transition-colors hover:border-white/10 focus:border-acid-400/50 md:block"
+          className="hidden w-40 rounded-[3px] border border-transparent bg-transparent px-2 py-1.5 font-sans text-sm font-medium text-bone-100 outline-none transition-colors hover:border-white/10 focus:border-acid-400/50 md:block"
         />
 
         <div className="ml-auto flex flex-wrap items-center gap-1">
@@ -255,13 +255,13 @@ export function Toolbar({ onOpenEffects, onOpenProperties }: ToolbarProps) {
               <div
                 role="menu"
                 aria-label="Export format"
-                className="absolute right-0 top-[calc(100%+6px)] z-30 w-56 overflow-hidden rounded-xl border border-white/10 bg-ink-900 p-1 shadow-2xl shadow-black/60"
+                className="absolute right-0 top-[calc(100%+6px)] z-30 w-56 overflow-hidden rounded-[4px] border border-white/15 bg-ink-900 p-1 shadow-[0_18px_48px_-18px_rgba(0,0,0,1)]"
               >
                 <button
                   type="button"
                   role="menuitem"
                   onClick={() => void handleExport('png')}
-                  className="flex w-full cursor-pointer items-start gap-2.5 rounded-lg p-2.5 text-left transition-colors hover:bg-white/5"
+                  className="flex w-full cursor-pointer items-start gap-2.5 rounded-[3px] p-2.5 text-left transition-colors hover:bg-white/5"
                 >
                   <FileImage className="mt-0.5 h-4 w-4 text-acid-400" aria-hidden="true" />
                   <span>
@@ -275,7 +275,7 @@ export function Toolbar({ onOpenEffects, onOpenProperties }: ToolbarProps) {
                   type="button"
                   role="menuitem"
                   onClick={() => void handleExport('jpeg')}
-                  className="flex w-full cursor-pointer items-start gap-2.5 rounded-lg p-2.5 text-left transition-colors hover:bg-white/5"
+                  className="flex w-full cursor-pointer items-start gap-2.5 rounded-[3px] p-2.5 text-left transition-colors hover:bg-white/5"
                 >
                   <FileType2 className="mt-0.5 h-4 w-4 text-neon-400" aria-hidden="true" />
                   <span>
