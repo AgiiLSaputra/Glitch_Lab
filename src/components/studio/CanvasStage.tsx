@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ImagePlus, Loader2, Minus, Plus, Scan, Sparkles, Upload } from 'lucide-react'
+import { Loader2, Minus, Plus, Scan, Sparkles, Upload } from 'lucide-react'
 import { fitWithin, PREVIEW_MAX_DIMENSION, renderScene } from '@/engine/renderer'
 import { createDemoArtwork } from '@/lib/demoArtwork'
 import { useStudioStore } from '@/store/studioStore'
@@ -138,15 +138,14 @@ export function CanvasStage() {
         ) : null}
 
         {!image ? (
-          <div className="w-full max-w-lg rounded-2xl border border-dashed border-white/10 bg-ink-900/70 p-8 text-center backdrop-blur">
-            <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-white/10 bg-ink-950">
-              <ImagePlus className="h-5 w-5 text-acid-400" aria-hidden="true" />
-            </span>
-            <h2 className="mt-4 text-lg font-semibold text-bone-50">Canvas-mu masih kosong</h2>
-            <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-bone-400">
+          <div className="w-full max-w-md border-t border-white/10 pt-6">
+            <h2 className="text-xl font-semibold tracking-[-0.02em] text-bone-50">
+              Canvas-mu masih kosong
+            </h2>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-bone-400">
               Upload gambar, generate dari nol, atau lepas file di area mana pun.
             </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+            <div className="mt-5 flex flex-wrap items-center gap-2">
               <Button
                 variant="primary"
                 onClick={openPicker}
@@ -163,10 +162,10 @@ export function CanvasStage() {
                 Load demo artwork
               </Button>
             </div>
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-bone-500">
+            <p className="mt-4 font-mono text-[10px] tracking-[0.04em] text-bone-500">
               PNG · JPG · WEBP · GIF — maks. 20 MB
             </p>
-            <p className="mt-2 text-[11px] text-bone-500">
+            <p className="mt-2 text-[12px] text-bone-500">
               Mau mulai dari nol?{' '}
               <Link
                 to="/generative"
@@ -180,8 +179,8 @@ export function CanvasStage() {
       </div>
 
       {dragOver ? (
-        <div className="pointer-events-none absolute inset-3 z-20 grid place-items-center rounded-xl border-2 border-dashed border-acid-400/70 bg-acid-400/5">
-          <p className="rounded-lg bg-ink-950/90 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-acid-300">
+        <div className="pointer-events-none absolute inset-3 z-20 grid place-items-center rounded-[3px] border-2 border-dashed border-acid-400/70 bg-acid-400/5">
+          <p className="rounded-[3px] bg-ink-950/95 px-3 py-2 text-[12px] font-medium text-acid-300">
             Lepas untuk memuat gambar
           </p>
         </div>
@@ -189,14 +188,14 @@ export function CanvasStage() {
 
       {image ? (
         <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap items-center gap-1.5">
-          <span className="rounded-md border border-white/10 bg-ink-950/85 px-2 py-1 font-mono text-[10px] text-bone-300 backdrop-blur">
+          <span className="rounded-[3px] border border-white/10 bg-ink-950/90 px-2 py-1 font-mono text-[10px] tabular-nums text-bone-300">
             {image.naturalWidth} × {image.naturalHeight}
           </span>
-          <span className="rounded-md border border-white/10 bg-ink-950/85 px-2 py-1 font-mono text-[10px] text-bone-300 backdrop-blur">
+          <span className="rounded-[3px] border border-white/10 bg-ink-950/90 px-2 py-1 font-mono text-[10px] tabular-nums text-bone-300">
             {activeEffects} efek
           </span>
           {showOriginal ? (
-            <span className="rounded-md border border-acid-400/40 bg-acid-400/10 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-acid-300 backdrop-blur">
+            <span className="rounded-[3px] border border-acid-400/40 bg-acid-400/10 px-2 py-1 text-[10px] font-medium tracking-[0.08em] text-acid-300 uppercase">
               Original
             </span>
           ) : null}
@@ -205,7 +204,7 @@ export function CanvasStage() {
 
       {isRendering && image ? (
         <div
-          className="absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-md border border-white/10 bg-ink-950/85 px-2 py-1 font-mono text-[10px] text-bone-400 backdrop-blur"
+          className="absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-[3px] border border-white/10 bg-ink-950/90 px-2 py-1 font-mono text-[10px] text-bone-400"
           role="status"
           aria-live="polite"
         >
@@ -215,7 +214,7 @@ export function CanvasStage() {
       ) : null}
 
       {image ? (
-        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-0.5 rounded-lg border border-white/10 bg-ink-950/85 p-1 backdrop-blur">
+        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-0.5 rounded-[3px] border border-white/10 bg-ink-950/90 p-1">
           <button
             type="button"
             onClick={() => setZoom(zoom - 0.1)}
