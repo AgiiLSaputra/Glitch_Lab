@@ -54,7 +54,7 @@ export function Studio() {
       />
 
       <div className="relative flex min-h-0 flex-1">
-        <aside className="hidden w-[268px] shrink-0 overflow-hidden border-r border-white/5 bg-ink-900/40 lg:block">
+        <aside className="hidden w-[268px] shrink-0 overflow-hidden border-r border-white/10 bg-ink-900/40 lg:block">
           <EffectLibrary />
         </aside>
 
@@ -62,7 +62,7 @@ export function Studio() {
           <CanvasStage />
         </section>
 
-        <aside className="hidden w-[336px] shrink-0 flex-col overflow-hidden border-l border-white/5 bg-ink-900/40 lg:flex">
+        <aside className="hidden w-[336px] shrink-0 flex-col overflow-hidden border-l border-white/10 bg-ink-900/40 lg:flex">
           <EffectStack />
           <PropertiesPanel />
         </aside>
@@ -96,14 +96,11 @@ export function Studio() {
                 mobilePanel === 'effects' ? 'left-0 border-r' : 'right-0 border-l',
               )}
             >
-              <div className="flex items-center justify-between border-b border-white/5 px-3 py-2.5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-bone-400">
-                  {mobilePanel === 'effects' ? 'Effects' : 'Stack & properties'}
-                </p>
+              <div className="flex items-center justify-end px-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setMobilePanel(null)}
-                  className="cursor-pointer rounded-lg p-1.5 text-bone-400 transition-colors hover:bg-white/5 hover:text-bone-100"
+                  className="cursor-pointer rounded-[3px] p-1.5 text-bone-400 transition-colors hover:bg-white/5 hover:text-bone-100"
                   aria-label="Close panel"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
