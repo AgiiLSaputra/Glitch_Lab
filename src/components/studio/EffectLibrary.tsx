@@ -11,12 +11,6 @@ const CATEGORY_LABELS: Record<EffectCategory, string> = {
   distortion: 'Distortion',
 }
 
-const CATEGORY_DOTS: Record<EffectCategory, string> = {
-  color: 'bg-neon-400',
-  texture: 'bg-acid-400',
-  distortion: 'bg-cyan-400',
-}
-
 const filters: Array<{ value: 'all' | EffectCategory; label: string }> = [
   { value: 'all', label: 'All' },
   { value: 'color', label: 'Color' },
@@ -50,12 +44,14 @@ export function EffectLibrary() {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="border-b border-white/5 p-3">
+      <div className="border-b border-white/10 p-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-mono text-[10px] uppercase tracking-[0.2em] text-bone-500">
+          <h2 className="text-[11px] font-semibold uppercase tracking-[0.1em] text-bone-400">
             Effect library
           </h2>
-          <span className="font-mono text-[10px] text-bone-500">{EFFECT_DEFINITIONS.length}</span>
+          <span className="font-mono text-[10px] tabular-nums text-bone-500">
+            {EFFECT_DEFINITIONS.length}
+          </span>
         </div>
         <div className="relative mt-2.5">
           <Search
@@ -68,7 +64,7 @@ export function EffectLibrary() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Cari efek"
             aria-label="Search effects"
-            className="w-full rounded-lg border border-white/10 bg-ink-950 py-2 pl-8 pr-3 text-xs text-bone-100 placeholder:text-bone-500 outline-none transition-colors focus:border-acid-400/50"
+            className="w-full rounded-[3px] border border-white/10 bg-ink-950 py-2 pl-8 pr-3 text-xs text-bone-100 placeholder:text-bone-500 outline-none transition-colors focus:border-acid-400/50"
           />
         </div>
         <div className="mt-2.5 flex flex-wrap gap-1">
@@ -79,7 +75,7 @@ export function EffectLibrary() {
               onClick={() => setCategory(filter.value)}
               aria-pressed={category === filter.value}
               className={cn(
-                'cursor-pointer rounded-md px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors',
+                'cursor-pointer rounded-[3px] px-2 py-1 text-[11px] font-medium transition-colors',
                 category === filter.value
                   ? 'bg-white/10 text-bone-50'
                   : 'text-bone-500 hover:bg-white/5 hover:text-bone-300',
@@ -99,22 +95,15 @@ export function EffectLibrary() {
               key={definition.type}
               type="button"
               onClick={() => addEffect(definition.type)}
-              className="group flex w-full cursor-pointer items-start gap-2.5 rounded-lg border border-transparent p-2.5 text-left transition-colors hover:border-white/10 hover:bg-white/5"
+              className="group flex w-full cursor-pointer items-start gap-2 rounded-[3px] border border-transparent p-2.5 text-left transition-colors hover:border-white/10 hover:bg-white/5"
             >
-              <span
-                className={cn(
-                  'mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full',
-                  CATEGORY_DOTS[definition.category],
-                )}
-                aria-hidden="true"
-              />
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2">
                   <span className="truncate text-sm font-medium text-bone-100">
                     {definition.name}
                   </span>
                   {count > 0 ? (
-                    <span className="rounded bg-acid-400/15 px-1.5 py-0.5 font-mono text-[9px] text-acid-300">
+                    <span className="rounded-[2px] bg-acid-400/15 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-acid-300">
                       ×{count}
                     </span>
                   ) : null}
@@ -122,11 +111,11 @@ export function EffectLibrary() {
                 <span className="mt-0.5 block text-[11px] leading-snug text-bone-500">
                   {definition.tagline}
                 </span>
-                <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.14em] text-bone-600">
+                <span className="mt-1 block text-[10px] tracking-[0.02em] text-bone-500">
                   {CATEGORY_LABELS[definition.category]} · {definition.params.length} parameter
                 </span>
               </span>
-              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border border-white/10 text-bone-500 transition-colors group-hover:border-acid-400/40 group-hover:text-acid-300">
+              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-[3px] border border-white/10 text-bone-500 transition-colors group-hover:border-acid-400/40 group-hover:text-acid-300">
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </button>
@@ -139,8 +128,8 @@ export function EffectLibrary() {
         ) : null}
       </div>
 
-      <div className="border-t border-white/5 px-3 py-2.5">
-        <p className="text-[10px] leading-relaxed text-bone-500">
+      <div className="border-t border-white/10 px-3 py-2.5">
+        <p className="text-[11px] leading-relaxed text-bone-500">
           Klik efek untuk menambahkannya ke stack. Efek diterapkan sesuai urutan.
         </p>
       </div>
