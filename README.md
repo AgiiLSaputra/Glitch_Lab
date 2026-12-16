@@ -158,7 +158,7 @@ New effects only need a definition in `src/engine/effects.ts` with a `type`, par
 | ------------------------------------------------------------------ | ----------- |
 | 1 — Foundation (editor, 5+ effects, stacking, export)              | Shipped     |
 | 2 — Creative tools (undo/redo, presets, random, before/after, JPG) | Shipped     |
-| 3 — Generative Lab (particles, orbits, lattice)                    | In progress |
+| 3 — Generative Lab (particles, orbits, lattice)                    | Shipped     |
 | 4 — Project management (IndexedDB save/open/delete)                | In progress |
 
 Still open: JSON import/export UI, WebGL/GLSL effects, animated/GIF export, custom presets, optional 3D experiments.
