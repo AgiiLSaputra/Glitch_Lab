@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, CircleDashed } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { LinkButton } from '@/components/ui/LinkButton'
 
 const principles = [
@@ -36,60 +36,6 @@ const stack = [
   {
     label: 'Storage',
     items: ['IndexedDB', 'Local-first assets', 'PNG / JPG export'],
-  },
-]
-
-const roadmap = [
-  {
-    phase: 'Phase 1',
-    title: 'Foundation',
-    status: 'Shipped',
-    done: true,
-    items: [
-      'Setup React + TypeScript + Vite',
-      'Engine canvas dan pipeline efek',
-      'Upload gambar dengan validasi',
-      'Enam efek visual yang bisa ditumpuk',
-      'Kontrol parameter live dan export',
-    ],
-  },
-  {
-    phase: 'Phase 2',
-    title: 'Creative tools',
-    status: 'Shipped',
-    done: true,
-    items: [
-      'Undo, redo, reset, dan enable/disable',
-      'Perbandingan before / after',
-      'Delapan preset pilihan',
-      'Generator eksperimen random',
-      'Export PNG dan JPG',
-    ],
-  },
-  {
-    phase: 'Phase 3',
-    title: 'Generative lab',
-    status: 'Shipped',
-    done: true,
-    items: [
-      'Particle field, orbital rings, signal lattice',
-      'Visual reproducible berbasis seed',
-      'Preview animasi dan export PNG',
-      'Kirim hasil generatif ke Studio',
-    ],
-  },
-  {
-    phase: 'Phase 4',
-    title: 'Project management',
-    status: 'In progress',
-    done: false,
-    items: [
-      'Penyimpanan project di IndexedDB',
-      'Thumbnail dan penyimpanan source asset',
-      'Buka dan hapus project tersimpan',
-      'Versioning project dan helper validasi',
-      'UI import / export JSON menyusul',
-    ],
   },
 ]
 
@@ -243,63 +189,6 @@ export function AboutPage() {
             </dl>
           </div>
         </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-        <h2 className="max-w-2xl text-2xl font-semibold leading-tight tracking-[-0.02em] text-bone-50 sm:text-3xl">
-          Apa yang sudah jadi, apa yang berikutnya.
-        </h2>
-
-        <div className="mt-8 border-t border-white/10">
-          {roadmap.map((phase) => {
-            const status = (
-              <span
-                className={
-                  phase.done
-                    ? 'flex items-start gap-1.5 text-[11px] font-medium text-acid-300'
-                    : 'flex items-start gap-1.5 text-[11px] font-medium text-neon-300'
-                }
-              >
-                {phase.done ? (
-                  <CheckCircle2 className="mt-px h-3 w-3" aria-hidden="true" />
-                ) : (
-                  <CircleDashed className="mt-px h-3 w-3" aria-hidden="true" />
-                )}
-                {phase.status}
-              </span>
-            )
-
-            return (
-              <div
-                key={phase.phase}
-                className="grid gap-5 border-b border-white/10 py-6 lg:grid-cols-[150px_1fr_110px] lg:gap-10"
-              >
-                <div className="flex items-start justify-between gap-4 lg:block">
-                  <div>
-                    <p className="text-[11px] font-semibold text-bone-500">{phase.phase}</p>
-                    <h3 className="mt-1 text-[15px] font-semibold text-bone-50">{phase.title}</h3>
-                  </div>
-                  <div className="lg:hidden">{status}</div>
-                </div>
-                <ul className="grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
-                  {phase.items.map((item) => (
-                    <li key={item} className="flex gap-2 text-[12px] leading-relaxed text-bone-400">
-                      <span
-                        className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-bone-600"
-                        aria-hidden="true"
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className="hidden lg:block lg:justify-self-end">{status}</div>
-              </div>
-            )
-          })}
-        </div>
-        <p className="mt-5 max-w-2xl text-[12px] leading-relaxed text-bone-500">
-          Catatan: generator GPU shader belum dikerjakan dan tetap terbuka di luar Phase 3.
-        </p>
       </section>
 
       <section className="border-y border-white/10 bg-ink-900/40">
