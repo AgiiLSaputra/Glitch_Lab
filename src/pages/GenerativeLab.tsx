@@ -151,10 +151,13 @@ export function GenerativeLab() {
     try {
       const canvas = renderExportCanvas()
       await downloadCanvas(canvas, {
-        filename: `glitch-lab-${options.mode}`,
+        filename: `glitch-lab-${options.mode}-seed-${options.seed}`,
         format: 'png',
       })
-      toast(`PNG ${EXPORT_SIZE.width}×${EXPORT_SIZE.height} berhasil diexport.`, 'success')
+      toast(
+        `PNG ${EXPORT_SIZE.width}×${EXPORT_SIZE.height} dari seed ${options.seed} berhasil diexport.`,
+        'success',
+      )
     } catch (error) {
       toast(error instanceof Error ? error.message : 'Export gagal.', 'error')
     } finally {
@@ -166,7 +169,7 @@ export function GenerativeLab() {
     setSending(true)
     try {
       const canvas = renderExportCanvas()
-      await loadCanvas(canvas, `Generated ${options.mode}.png`)
+      await loadCanvas(canvas, `Generated ${options.mode} ${options.seed}.png`)
       navigate('/studio')
       toast('Visual generatif dimuat ke Studio. Sekarang tumpuk efek di atasnya.')
     } catch (error) {
@@ -312,7 +315,9 @@ export function GenerativeLab() {
                   value={options.seed}
                   onChange={(event) => {
                     const next = Number(event.target.value)
-                    if (Number.isFinite(next)) update('seed', Math.abs(Math.round(next)))
+                    if (Number.isFinite(next)) {
+                      update('seed', Math.min(99999, Math.abs(Math.round(next))))
+                    }
                   }}
                   className="w-full rounded-[3px] border border-white/10 bg-ink-950 px-2.5 py-2 font-mono text-xs tabular-nums text-bone-100 outline-none transition-colors focus:border-acid-400/60"
                 />
