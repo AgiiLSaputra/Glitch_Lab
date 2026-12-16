@@ -69,14 +69,13 @@ const roadmap = [
   {
     phase: 'Phase 3',
     title: 'Generative lab',
-    status: 'In progress',
-    done: false,
+    status: 'Shipped',
+    done: true,
     items: [
       'Particle field, orbital rings, signal lattice',
       'Visual reproducible berbasis seed',
       'Preview animasi dan export PNG',
       'Kirim hasil generatif ke Studio',
-      'Generator GPU shader menyusul',
     ],
   },
   {
@@ -298,6 +297,9 @@ export function AboutPage() {
             )
           })}
         </div>
+        <p className="mt-5 max-w-2xl text-[12px] leading-relaxed text-bone-500">
+          Catatan: generator GPU shader belum dikerjakan dan tetap terbuka di luar Phase 3.
+        </p>
       </section>
 
       <section className="border-y border-white/10 bg-ink-900/40">
